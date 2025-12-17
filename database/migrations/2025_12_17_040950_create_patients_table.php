@@ -21,7 +21,7 @@ return new class extends Migration
             $table->text('address');
             $table->text('medical_history');
             $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete();
-            $table->timestamps();
+            $table->timestamps(); 
         });
     }
 

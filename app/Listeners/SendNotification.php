@@ -2,8 +2,11 @@
 
 namespace App\Listeners;
 
+use App\Events\AppointmentReminder;
+use App\Mail\AppointmentReminderMail;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Support\Facades\Mail;
 
 class SendNotification
 {
@@ -18,8 +21,10 @@ class SendNotification
     /**
      * Handle the event.
      */
-    public function handle(object $event): void
+    public function handle(AppointmentReminder $event): void
     {
-        //
+        $appointment = $event->appointment;
+        $patient = $appointment->patient;
+        Mail::to($patient->email)->send(new AppointmentReminderMail($appointment));
     }
 }

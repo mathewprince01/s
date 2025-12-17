@@ -2,6 +2,7 @@
 
 namespace App\Events;
 
+use App\Models\Appointment;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
@@ -17,9 +18,10 @@ class AppointmentReminder
     /**
      * Create a new event instance.
      */
-    public function __construct()
+    public $appointment;
+    public function __construct(Appointment $appointment)
     {
-        //
+        return $this->appointment = $appointment;
     }
 
     /**

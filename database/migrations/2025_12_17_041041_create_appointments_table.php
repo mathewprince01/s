@@ -20,7 +20,7 @@ return new class extends Migration
             $table->date('date');
             $table->string('time');
             $table->string('reason_for_visit');
-            $table->enum('status',['Pending','Confirmed','Completed','Cancelled']);
+            $table->enum('status', ['Pending', 'Confirmed', 'Cancelled', 'Completed'])->default('Pending');
             $table->timestamps();
         });
     }

@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Doctor;
 use App\Models\Patient;
-use Illuminate\Container\Attributes\Auth;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Symfony\Contracts\Service\Attribute\Required;
+use Illuminate\Support\Facades\Auth;
 
 class PatientController extends Controller
 {
@@ -14,7 +15,8 @@ class PatientController extends Controller
      */
     public function index()
     {
-        //
+        $patients = Patient::with('appoitnment', 'user', 'doctor')->get();
+        return view('patient.list', compact('patients'));
     }
 
     /**
@@ -22,7 +24,7 @@ class PatientController extends Controller
      */
     public function create()
     {
-        return view('patients.register');
+        return view('patient.register');
     }
 
     /**
@@ -30,32 +32,36 @@ class PatientController extends Controller
      */
     public function store(Request $request)
     {
-        // $user=Auth::user();
+        $user = Auth::user();
+        if($user->role == 'Patient'){
+            $user = User::where('id', $user->id)->first();
+        }
+        $validData = $request->validate([
+            'full_name' => 'required|string',
+            'email' => 'required|unique:patients,email',
+            'age' => 'required|numeric',
+            'gender' => 'required',
+            'contact_number' => 'required|digits:10',
+            'address' => 'required',
+            'medical_history' => 'nullable'
+        ]);
+        do{
+            $id = mt_rand(1001,9999);
+            $patient_id = 'PAT-'.$id;
+        }while(Patient::where('patient_id', $patient_id)->exists());
 
-       $validate=$request->validate([
-        'full_name'=>'required|max:100',
-        'age'=>'required|integer|between:1,120',
-        'gender'=>'required',
-        'contact_number'=>'required|digits:10',
-        'address'=>'required',
-        'medical_history'=>'required'
-       ]);
-       do{
-        $id=mt_rand(1001,9999);
-        $patient_id='PAT-'.$id;
-
-       }while(Patient::where('patient_id',$patient_id)->exists());
-           $patient=Patient::create([
-              'full_name'=>$request['full_name'],
-              'age'=>$request['age'],
-              'gender'=>$request['gender'],
-              'contact_number'=>$request['contact_number'],
-              'address'=>$request['address'],
-              'medical_history'=>$request['medical_history'],
-            //   'user_id'=>$user->id
-
-            ]);
-            return redirect()->route('patient.index')->with('Scucssfully','has been selected');
+        $patient = Patient::create([
+            'patient_id' => $patient_id,
+            'full_name' => $validData['full_name'],
+            'email' => $validData['email'],
+            'age' => $validData['age'],
+            'gender' => $validData['gender'],
+            'contact_number' => $validData['contact_number'],
+            'address' => $validData['address'],
+            'medical_history' => $validData['medical_history'],
+            'user_id' => $user->id
+        ]);
+        return redirect()->route('patient.index');
     }
 
     /**
@@ -63,44 +69,44 @@ class PatientController extends Controller
      */
     public function show(Patient $patient)
     {
-         $patient->with('appoitment','user','doctor')->get();
-         return view('patient.profile',compact('patient'));
+        $patient->with('appoitnment', 'user', 'doctor')->get();
+        return view('patient.profile', compact('patient'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(Patient $patient)
-
     {
-          $patient->with('appoitment','user','doctor')->first();
+        $patient->with('appoitnment', 'user', 'doctor')->first();
+        return view('patient.edit', compact('patient'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Patient $patient)
     {
-          $validate=$request->validate([
+         $validData = $request->validate([
+            'full_name' => 'required|string',
+            'email' => 'required',
+            'age' => 'required|numeric',
+            'gender' => 'required',
+            'contact_number' => 'required|digits:10',
+            'address' => 'required',
+            'medical_history' => 'nullable'
+        ]);
 
-                'full_name'=>'required',
-                'age'=>'required|integer|between:1,120',
-                'gender'=>'required',
-                'contact_number'=>'required|digits:10',
-                'address'=>'required',
-                'medical_history'=>'required'
-
-          ]);
-          $patient=Patient::create([
-                'full_name'=>$request['full_name'],
-                'age'=>$request['age'],
-                'gender'=>$request['gender'],
-                'contact_number'=>$request['Contact_number'],
-                'address'=>$request['address'],
-                'medical_history'=>['medical_history']
-          ]);
-
-          return redirect()->route('patient.index');
+        $patient->update([
+            'full_name' => $validData['full_name'],
+            'email' => $validData['email'],
+            'age' => $validData['age'],
+            'gender' => $validData['gender'],
+            'contact_number' => $validData['contact_number'],
+            'address' => $validData['address'],
+            'medical_history' => $validData['medical_history'],
+        ]);
+        return redirect()->route('patient.index');
     }
 
     /**
@@ -108,7 +114,9 @@ class PatientController extends Controller
      */
     public function destroy(Patient $patient)
     {
-        $patient->delect();
+        $patient->delete();
         return back();
     }
+
+
 }

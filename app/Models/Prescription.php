@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Prescription extends Model
 {
+    protected $guarded = [];
     public function appointment(){
-           return $this->belongsTo(Appointment::class);
+        return $this->belongsTo(Appointment::class);
     }
+
 }

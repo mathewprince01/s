@@ -6,14 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Appointment extends Model
 {
-
+    protected $guarded = [];
     public function doctor(){
         return $this->belongsTo(Doctor::class);
     }
     public function patient(){
         return $this->belongsTo(Patient::class);
     }
-     public function prescriptions(){
-        return $this->hasMany(Prescription::class);
-     }
+    public function prescription(){
+        return $this->hasmany(Prescription::class);
+    }
 }

@@ -14,9 +14,11 @@ return new class extends Migration
     {
         Schema::create('doctors', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->enum('specialization',['Cardiology','Orthopedics','Pediatrics','General'])->default('General');
-            $table->date('availability');
+            $table->string('doctor_id')->unique();
+            $table->string('name',100);
+            $table->string('specialization');
+            $table->date('date');
+            $table->string('time');
             $table->string('contact');
             $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete();
             $table->timestamps();

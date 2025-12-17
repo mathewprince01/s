@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Appointment;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -16,9 +17,10 @@ class AppointmentReminderMail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public $appointment;
+    public function __construct(Appointment $appointment)
     {
-        //
+        return $this->appointment = $appointment->load('doctor','patient','prescription');
     }
 
     /**
@@ -37,7 +39,8 @@ class AppointmentReminderMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.name',
+            markdown: 'email.appointmentreminder',
+            with: ['appointment' => $this->appointment],
         );
     }
 

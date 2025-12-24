@@ -25,7 +25,7 @@ Route::middleware(['auth', 'role:Admin,Doctor,Patient'])->group(function(){
     Route::get('appointment_index', [AppointmentController::class, 'index'])->name('appointment_index');
 });
 
-Route::middleware(['auth', 'role:Admin,Patient'])->group(function(){
+Route::middleware(['auth', 'role:Admin,Doctor,Patient'])->group(function(){
     Route::resource('patient', PatientController::class);
 
     Route::get('appointment_create', [AppointmentController::class, 'create'])->name('appointment_create');

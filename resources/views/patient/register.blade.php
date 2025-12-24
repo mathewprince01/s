@@ -18,7 +18,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">Email: </label>
-                        <input type="text" name="email" id="email" value="{{old('email')}}"  class="form-control">
+                        <input type="email" name="email" id="email" value="{{old('email')}}"  class="form-control">
                         @error('email')
                             <div class="text-danger">{{$message}}</div>
                         @enderror

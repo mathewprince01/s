@@ -1,4 +1,4 @@
-@extends('layout.home')
+@extends('layout.app')
 @section('title', 'Prescription List')
 @section('main')
     <div class="col-md-11 mt-5">

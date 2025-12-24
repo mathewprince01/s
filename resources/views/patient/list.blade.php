@@ -49,4 +49,8 @@
             </div>
         </div>
     </div>
+    <div class="pd-10">
+        @include('layout.footer')
+ </div>
 @endsection
+

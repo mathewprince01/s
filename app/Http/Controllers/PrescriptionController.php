@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Appointment;
 use App\Models\Prescription;
 use Barryvdh\DomPDF\Facade\Pdf;
+use DOMDocument;
 use Illuminate\Http\Request;
 
 class PrescriptionController extends Controller

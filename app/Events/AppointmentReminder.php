@@ -21,7 +21,7 @@ class AppointmentReminder
     public $appointment;
     public function __construct(Appointment $appointment)
     {
-        return $this->appointment = $appointment;
+         $this->appointment = $appointment;
     }
 
     /**

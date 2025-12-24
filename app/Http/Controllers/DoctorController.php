@@ -36,6 +36,7 @@ class DoctorController extends Controller
      */
     public function store(Request $request)
     {
+         dd($request->all());
         $user = Auth::user();
         if($user->role == 'Doctor'){
             $user = User::where('id', $user->id)->first();
@@ -69,7 +70,7 @@ class DoctorController extends Controller
      */
     public function show(string $id)
     {
-        //
+        // life is predicate for the
     }
 
     /**

@@ -1,4 +1,4 @@
-<div class="card text-center">
+{{-- <div class="card text-center">
   <div class="card-header">
     Hospital Management System
   </div>
@@ -10,4 +10,4 @@
   <div class="card-footer text-body-secondary">
     2 days ago
   </div>
-</div>
+</div> --}}

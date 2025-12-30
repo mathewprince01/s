@@ -95,6 +95,7 @@ class AppointmentController extends Controller
     public function revenueReport(){
         $prescription = Prescription::with('appointment')->get();
         return Excel::download(new RevenueExport($prescription), 'revenue_report.csv');
+
     }
 
 }
